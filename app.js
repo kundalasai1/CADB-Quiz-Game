@@ -31,7 +31,8 @@
     resultBadge: $('resultBadge'), resultTitle: $('resultTitle'), resultSubtitle: $('resultSubtitle'), scoreRing: $('scoreRing'),
     resultPercent: $('resultPercent'), resultCorrect: $('resultCorrect'), resultWrong: $('resultWrong'), resultSkipped: $('resultSkipped'),
     resultXp: $('resultXp'), reviewResultBtn: $('reviewResultBtn'), retryBtn: $('retryBtn'), homeBtn: $('homeBtn'),
-    brandHome: $('brandHome'), themeBtn: $('themeBtn'), installBtn: $('installBtn')
+    brandHome: $('brandHome'), themeBtn: $('themeBtn'), installBtn: $('installBtn'),
+    creatorIntro: $('creatorIntro'), continueQuizBtn: $('continueQuizBtn'), followInstagramBtn: $('followInstagramBtn')
   };
 
   const defaultStats = () => ({
@@ -510,7 +511,20 @@
     });
   }
 
+  function closeCreatorIntro() {
+    if (!els.creatorIntro) return;
+    els.creatorIntro.classList.add('is-closing');
+    document.body.classList.remove('intro-open');
+    window.setTimeout(() => els.creatorIntro.remove(), 380);
+  }
+
   // Event wiring
+  document.body.classList.add('intro-open');
+  els.continueQuizBtn?.addEventListener('click', closeCreatorIntro);
+  els.followInstagramBtn?.addEventListener('click', () => {
+    els.continueQuizBtn.textContent = 'Continue to Quiz →';
+  });
+
   els.modeGrid.addEventListener('click', e => {
     const card = e.target.closest('.mode-card');
     if (!card || card.disabled) return;
