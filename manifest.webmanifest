@@ -1,0 +1,12 @@
+{
+  "name": "CADB Quest - ServiceNow Quiz Game",
+  "short_name": "CADB Quest",
+  "description": "Offline quiz game with all 292 CADB questions from the source PDF.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#061421",
+  "theme_color": "#071a2b",
+  "icons": [
+    {"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

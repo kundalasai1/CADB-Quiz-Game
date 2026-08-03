@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071a2b">
+  <meta name="description" content="Offline ServiceNow CADB quiz game built from 292 source questions.">
+  <title>CADB Quest - ServiceNow Quiz Game</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <button class="brand" id="brandHome" aria-label="Go to home">
+      <span class="brand-mark">CQ</span>
+      <span><strong>CADB Quest</strong><small>ServiceNow quiz arena</small></span>
+    </button>
+    <div class="top-actions">
+      <button class="icon-btn" id="installBtn" hidden title="Install app">Install</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">☾</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section id="homeScreen" class="screen active">
+      <div class="hero panel">
+        <div class="hero-copy">
+          <div class="eyebrow">Complete question bank</div>
+          <h1>Turn exam prep into a proper game.</h1>
+          <p>Every one of the <strong>292 questions</strong> from the uploaded CADB file is included. Practice, run a mock exam, or attack your mistake bank offline.</p>
+          <div class="hero-actions">
+            <button id="startNowBtn" class="btn primary">Start quiz</button>
+            <button id="resumeBtn" class="btn secondary" hidden>Resume session</button>
+          </div>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit-ring ring-one"></div>
+          <div class="orbit-ring ring-two"></div>
+          <div class="orbit-core"><span id="heroMastery">0%</span><small>mastery</small></div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="panel setup-panel">
+          <div class="section-head">
+            <div><span class="eyebrow">Game setup</span><h2>Choose your mode</h2></div>
+          </div>
+
+          <div class="mode-grid" id="modeGrid">
+            <button class="mode-card selected" data-mode="practice">
+              <span class="mode-icon">◎</span><strong>Practice</strong><small>Instant feedback and streaks</small>
+            </button>
+            <button class="mode-card" data-mode="mock">
+              <span class="mode-icon">▣</span><strong>Mock Exam</strong><small>Results only at the end</small>
+            </button>
+            <button class="mode-card" data-mode="challenge">
+              <span class="mode-icon">⚡</span><strong>Challenge</strong><small>30 seconds, three lives</small>
+            </button>
+            <button class="mode-card" data-mode="review" id="reviewModeBtn">
+              <span class="mode-icon">↻</span><strong>Mistake Review</strong><small>Retry questions you missed</small>
+            </button>
+          </div>
+
+          <div class="settings-row">
+            <label class="field">
+              <span>Questions</span>
+              <select id="countSelect">
+                <option value="10">10</option>
+                <option value="20" selected>20</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+                <option value="292">All 292</option>
+              </select>
+            </label>
+            <label class="toggle-field"><input type="checkbox" id="shuffleToggle" checked><span class="toggle"></span><span>Shuffle</span></label>
+            <label class="toggle-field"><input type="checkbox" id="timerToggle"><span class="toggle"></span><span>45-sec timer</span></label>
+          </div>
+          <button id="launchBtn" class="btn primary wide">Launch session</button>
+        </section>
+
+        <aside class="panel stats-panel">
+          <div class="section-head"><div><span class="eyebrow">Your progress</span><h2>Performance</h2></div></div>
+          <div class="stat-grid">
+            <div class="stat"><span id="statSessions">0</span><small>sessions</small></div>
+            <div class="stat"><span id="statAccuracy">0%</span><small>accuracy</small></div>
+            <div class="stat"><span id="statSeen">0</span><small>seen</small></div>
+            <div class="stat"><span id="statMistakes">0</span><small>mistakes</small></div>
+          </div>
+          <div class="mastery-block">
+            <div class="mastery-label"><span>Bank coverage</span><strong id="coverageText">0 / 292</strong></div>
+            <div class="progress-track"><div id="coverageBar" class="progress-fill"></div></div>
+          </div>
+          <button class="btn ghost wide" id="resetStatsBtn">Reset progress</button>
+        </aside>
+      </div>
+
+      <section class="feature-strip">
+        <div><span>292</span><small>source questions</small></div>
+        <div><span>A-G</span><small>single & multi-select</small></div>
+        <div><span>100%</span><small>offline-ready</small></div>
+        <div><span>Auto</span><small>saved progress</small></div>
+      </section>
+    </section>
+
+    <section id="quizScreen" class="screen">
+      <div class="quiz-top panel">
+        <div class="quiz-metrics">
+          <button id="exitQuizBtn" class="icon-btn back-btn">← Exit</button>
+          <div><span class="metric-label">Progress</span><strong id="progressText">1 / 20</strong></div>
+          <div><span class="metric-label">Score</span><strong id="scoreText">0</strong></div>
+          <div><span class="metric-label">Streak</span><strong id="streakText">0</strong></div>
+          <div id="livesMetric" hidden><span class="metric-label">Lives</span><strong id="livesText">♥♥♥</strong></div>
+          <div id="timerMetric" hidden><span class="metric-label">Time</span><strong id="timerText">00:45</strong></div>
+        </div>
+        <div class="progress-track quiz-progress"><div id="quizProgressBar" class="progress-fill"></div></div>
+      </div>
+
+      <div class="quiz-layout">
+        <section class="question-panel panel">
+          <div class="question-toolbar">
+            <div><span class="eyebrow" id="modeLabel">Practice mode</span><h2 id="questionNumber">Question 1</h2></div>
+            <div class="toolbar-actions">
+              <button id="paletteBtn" class="btn compact ghost">Navigator</button>
+              <button id="zoomBtn" class="btn compact ghost">Zoom</button>
+            </div>
+          </div>
+          <div class="image-hint">Scroll sideways on small screens or tap the image to zoom.</div>
+          <div class="question-image-wrap" id="questionImageWrap">
+            <img id="questionImage" class="question-image" src="" alt="Question image">
+          </div>
+
+          <div class="answer-zone">
+            <div class="answer-head">
+              <div><strong id="answerPrompt">Choose one answer</strong><small id="answerHelp">Select an option, then submit.</small></div>
+              <span id="selectionCount" class="selection-pill">0 selected</span>
+            </div>
+            <div id="answerButtons" class="answer-buttons" role="group" aria-label="Answer options"></div>
+            <div id="feedbackBox" class="feedback" hidden></div>
+          </div>
+
+          <div class="quiz-actions">
+            <button id="skipBtn" class="btn ghost">Skip</button>
+            <div class="action-spacer"></div>
+            <button id="prevBtn" class="btn secondary">Previous</button>
+            <button id="submitBtn" class="btn primary">Submit answer</button>
+            <button id="nextBtn" class="btn primary" hidden>Next question</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="result-card panel">
+        <div class="result-badge" id="resultBadge">Great run</div>
+        <h1 id="resultTitle">Session complete</h1>
+        <p id="resultSubtitle">Your results are ready.</p>
+        <div class="score-ring" id="scoreRing"><div><span id="resultPercent">0%</span><small>score</small></div></div>
+        <div class="result-stats">
+          <div><strong id="resultCorrect">0</strong><small>correct</small></div>
+          <div><strong id="resultWrong">0</strong><small>wrong</small></div>
+          <div><strong id="resultSkipped">0</strong><small>skipped</small></div>
+          <div><strong id="resultXp">0</strong><small>XP earned</small></div>
+        </div>
+        <div class="result-actions">
+          <button id="reviewResultBtn" class="btn secondary">Review mistakes</button>
+          <button id="retryBtn" class="btn secondary">Retry session</button>
+          <button id="homeBtn" class="btn primary">Back to home</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="paletteDialog" class="dialog palette-dialog">
+    <div class="dialog-head"><div><span class="eyebrow">Session navigator</span><h2>Questions</h2></div><button class="icon-btn" data-close="paletteDialog">✕</button></div>
+    <div id="paletteGrid" class="palette-grid"></div>
+    <div class="palette-legend"><span><i class="dot current"></i>Current</span><span><i class="dot answered"></i>Answered</span><span><i class="dot skipped"></i>Skipped</span></div>
+  </dialog>
+
+  <dialog id="zoomDialog" class="dialog zoom-dialog">
+    <div class="dialog-head"><h2 id="zoomTitle">Question</h2><button class="icon-btn" data-close="zoomDialog">✕</button></div>
+    <div class="zoom-scroll"><img id="zoomImage" src="" alt="Zoomed question"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
